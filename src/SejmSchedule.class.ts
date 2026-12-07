@@ -27,7 +27,9 @@ const warsawDate = new Intl.DateTimeFormat('en', {
 /** Today in Warsaw as `YYYY-MM-DD`. */
 const today = (): string => {
   const { year, month, day } = Object.fromEntries(
-    warsawDate.formatToParts().map(({ type, value }) => [type, value]),
+    warsawDate
+      .formatToParts(new Date())
+      .map(({ type, value }) => [type, value]),
   );
 
   return `${year}-${month}-${day}`;
